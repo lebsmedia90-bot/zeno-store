@@ -6,69 +6,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080B16">
 <title>ZENO STORE</title>
+
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080B16;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:20px;display:flex;align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #202943;
-}
+body{margin:0;background:#080B16;color:white;font-family:Arial,sans-serif}
+header{padding:20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202943}
 .logo{font-size:23px;font-weight:900;letter-spacing:1px}
 .logo span{color:#568BFF}
 .tag{color:#8795B5;font-size:10px;margin-top:4px}
 main{padding:20px;max-width:850px;margin:auto}
-.hero{
- background:linear-gradient(130deg,#142B58,#261447);
- padding:25px;border-radius:20px;
- margin:12px 0 25px;
-}
+.hero{background:linear-gradient(130deg,#142B58,#261447);padding:25px;border-radius:20px;margin:12px 0 25px}
 .hero h1{font-size:27px;margin:0 0 10px}
 .hero p{color:#C2CBE1;font-size:14px}
-.search{
- width:100%;padding:16px;border-radius:13px;
- border:1px solid #334568;background:#131D32;
- color:white;font-size:15px;outline:none;
-}
+.search{width:100%;padding:16px;border-radius:13px;border:1px solid #334568;background:#131D32;color:white;font-size:15px;outline:none}
 h2{font-size:19px;margin-top:27px}
 .categories{display:flex;gap:9px;flex-wrap:wrap}
-.cat{
- background:#18233A;color:#C5D4F5;
- padding:10px 15px;border-radius:20px;
- font-size:12px;border:1px solid #293957;
-}
+.cat{background:#18233A;color:#C5D4F5;padding:10px 15px;border-radius:20px;font-size:12px;border:1px solid #293957;cursor:pointer}
+.cat.active{background:#2868E8;color:white}
 .apps{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.app{
- background:#111B2D;border:1px solid #263650;
- border-radius:17px;padding:15px;
-}
-.appicon{
- width:53px;height:53px;border-radius:14px;
- display:grid;place-items:center;
- background:linear-gradient(140deg,#2467D9,#7935C9);
- font-size:25px;font-weight:bold;
-}
+.app{background:#111B2D;border:1px solid #263650;border-radius:17px;padding:15px}
+.appicon{width:53px;height:53px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#2467D9,#7935C9);font-size:25px;font-weight:bold}
 .app h3{font-size:16px;margin:12px 0 5px}
 .app p{font-size:12px;color:#9CAAC4;min-height:28px}
-.download{
- width:100%;padding:11px;border:0;
- border-radius:10px;background:#2868E8;
- color:white;font-weight:bold;
-}
-footer{
- text-align:center;padding:30px;
- color:#687994;font-size:12px;
-}
-@media(max-width:380px){
- .apps{grid-template-columns:1fr}
-}
+.status{font-size:11px;color:#9CAAC4;margin:8px 0}
+.download{display:block;text-align:center;width:100%;padding:11px;border:0;border-radius:10px;background:#2868E8;color:white;font-weight:bold;text-decoration:none}
+.download.disabled{background:#303B52}
+.message{color:#9CAAC4;font-size:13px;padding:15px 0}
+footer{text-align:center;padding:30px;color:#687994;font-size:12px}
+@media(max-width:380px){.apps{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div>
   <div class="logo">ZENO <span>STORE</span></div>
@@ -83,30 +52,20 @@ footer{
   <p>Explore apps. Discover new experiences.</p>
  </div>
 
- <input class="search" id="search"
- placeholder="🔍 Search apps..." oninput="searchApps()">
+ <input class="search" id="search" placeholder="🔍 Search apps...">
 
  <h2>Explore Categories</h2>
- <div class="categories">
-  <span class="cat">All Apps</span>
-  <span class="cat">Tools</span>
-  <span class="cat">AI</span>
-  <span class="cat">Games</span>
-  <span class="cat">Entertainment</span>
+ <div class="categories" id="categories">
+  <button class="cat active" data-category="all">All Apps</button>
+  <button class="cat" data-category="tools">Tools</button>
+  <button class="cat" data-category="ai">AI</button>
+  <button class="cat" data-category="games">Games</button>
+  <button class="cat" data-category="entertainment">Entertainment</button>
  </div>
 
  <h2>Featured Apps</h2>
  <div class="apps" id="apps">
-
-  <div class="app" data-name="zeno ai">
-   <div class="appicon">Z</div>
-   <h3>ZENO AI</h3>
-   <p>Your smart AI assistant.</p>
-   <button class="download" onclick="alert('ZENO AI APK is not published yet.')">
-    Coming Soon
-   </button>
-  </div>
-
+  <div class="message">Connecting to ZENO STORE...</div>
  </div>
 </main>
 
@@ -115,16 +74,140 @@ footer{
  Discover. Explore. Download.
 </footer>
 
-<script>
-function searchApps(){
- const query=document.getElementById('search')
- .value.toLowerCase();
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
- document.querySelectorAll('.app').forEach(app=>{
-  app.style.display=
-   app.dataset.name.includes(query)?"block":"none";
+import {
+ getFirestore,
+ collection,
+ getDocs
+} from
+"https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyD9FLE4maVnyVqHhhR0DOZHN6UWkmIxPjQ",
+ authDomain: "zeno-store-3f291.firebaseapp.com",
+ projectId: "zeno-store-3f291",
+ storageBucket: "zeno-store-3f291.firebasestorage.app",
+ messagingSenderId: "101815865292",
+ appId: "1:101815865292:web:387ef31112a39386dd5769",
+ measurementId: "G-T71DEWBG0R"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const db = getFirestore(firebaseApp);
+
+let allApps = [];
+let selectedCategory = "all";
+
+const appsBox = document.getElementById("apps");
+const searchBox = document.getElementById("search");
+
+function makeCard(data, id) {
+ const card = document.createElement("div");
+ card.className = "app";
+
+ const icon = document.createElement("div");
+ icon.className = "appicon";
+ icon.textContent = (data.name || id).charAt(0).toUpperCase();
+
+ const title = document.createElement("h3");
+ title.textContent = data.name || id;
+
+ const description = document.createElement("p");
+ description.textContent = data.description || "Discover this app.";
+
+ const status = document.createElement("div");
+ status.className = "status";
+ status.textContent = "Status: " + (data.status || "Coming Soon");
+
+ card.append(icon, title, description, status);
+
+ if (data.status === "published" && data.apkUrl) {
+  const link = document.createElement("a");
+  link.className = "download";
+  link.textContent = "Download";
+  link.href = data.apkUrl;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  card.appendChild(link);
+ } else {
+  const button = document.createElement("button");
+  button.className = "download disabled";
+  button.textContent = "Coming Soon";
+  button.disabled = true;
+  card.appendChild(button);
+ }
+
+ return card;
+}
+
+function renderApps() {
+ appsBox.replaceChildren();
+
+ const query = searchBox.value.trim().toLowerCase();
+
+ const filtered = allApps.filter(item => {
+  const name = (item.data.name || item.id).toLowerCase();
+  const category = (item.data.category || "").toLowerCase();
+
+  const matchesSearch =
+   name.includes(query) || category.includes(query);
+
+  const matchesCategory =
+   selectedCategory === "all" ||
+   category.includes(selectedCategory);
+
+  return matchesSearch && matchesCategory;
+ });
+
+ if (!filtered.length) {
+  const message = document.createElement("div");
+  message.className = "message";
+  message.textContent = "No apps found.";
+  appsBox.appendChild(message);
+  return;
+ }
+
+ filtered.forEach(item => {
+  appsBox.appendChild(makeCard(item.data, item.id));
  });
 }
+
+searchBox.addEventListener("input", renderApps);
+
+document.getElementById("categories").addEventListener("click", event => {
+ const button = event.target.closest("button[data-category]");
+ if (!button) return;
+
+ selectedCategory = button.dataset.category;
+
+ document.querySelectorAll(".cat").forEach(cat => {
+  cat.classList.toggle("active", cat === button);
+ });
+
+ renderApps();
+});
+
+async function loadApps() {
+ try {
+  const snapshot = await getDocs(collection(db, "apps"));
+
+  allApps = snapshot.docs.map(doc => ({
+   id: doc.id,
+   data: doc.data()
+  }));
+
+  renderApps();
+ } catch (error) {
+  console.error(error);
+  appsBox.textContent =
+   "Apps could not load. Please check Firebase Firestore rules.";
+ }
+}
+
+loadApps();
 </script>
 </body>
 </html>
