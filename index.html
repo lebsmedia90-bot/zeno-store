@@ -4,168 +4,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZENO STORE</title>
+<meta name="theme-color" content="#080d19">
+<title>ZENO STORE - Apps Marketplace</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080c18;color:#fff;font-family:Arial,sans-serif}
-header{background:#10182b;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293552;position:sticky;top:0;z-index:5}
-.logo{font-size:24px;font-weight:900;color:#70aaff}
-button{border:0;border-radius:9px;padding:11px 16px;background:linear-gradient(100deg,#386cff,#863fff);color:white;font-weight:bold;cursor:pointer}
-.secondary{background:#273650}
-.danger{background:#b52f49}
-main{max-width:1200px;margin:auto;padding:25px 5%;min-height:75vh}
+body{margin:0;background:#080d19;color:#f5f7ff;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#10182aee;backdrop-filter:blur(12px);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #26344e}
+.brand{font-size:23px;font-weight:900;color:#65dcff}
+button,a{cursor:pointer}
+button{border:0;border-radius:10px;padding:11px 15px;background:#087fb5;color:white;font-weight:bold}
+button.secondary{background:#27344c}
+button.danger{background:#a52e51}
+button:disabled{opacity:.5}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+main{max-width:1100px;margin:auto;padding:24px 5%}
+.hero{padding:35px 20px;border:1px solid #263b5d;border-radius:22px;background:linear-gradient(135deg,#14233e,#11142b);text-align:center}
+.hero h1{font-size:36px;margin:0 0 10px}
+.hero p{color:#aebbd2}
+input,textarea,select{width:100%;padding:13px;border:1px solid #354765;border-radius:10px;background:#111b30;color:white;margin:7px 0 13px;font:inherit}
+textarea{min-height:130px;resize:vertical}
+label{font-size:13px;color:#b9c7df}
+.search{margin:22px 0}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.categories button{background:#1c2941}
+.categories button.active{background:#087fb5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
+.card,.panel{background:#131e32;border:1px solid #263954;border-radius:16px;padding:17px}
+.card img{width:65px;height:65px;border-radius:15px;object-fit:cover;background:#25334a}
+.card h3{margin:12px 0 6px}
+.muted{color:#aab7cd;font-size:13px;line-height:1.6}
+.tag{display:inline-block;background:#213652;color:#78dcff;padding:5px 9px;border-radius:20px;font-size:11px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.actions button{flex:1}
+section{margin-top:25px}
 .hidden{display:none!important}
-.hero{padding:35px 25px;border-radius:18px;background:linear-gradient(120deg,#142c5c,#39175d);margin-bottom:25px}
-.hero h1{font-size:34px;margin:0 0 10px}
-.muted{color:#a7b5d1}
-input,textarea,select{width:100%;background:#111b30;color:white;border:1px solid #344362;border-radius:9px;padding:13px;margin:7px 0 14px;font:inherit}
-textarea{resize:vertical}
-label{font-size:14px;color:#c4d0e9;font-weight:bold}
-.tools,.actions{display:flex;gap:10px;flex-wrap:wrap}
-.tools input{flex:1;min-width:180px}
-.tools select{width:auto;min-width:140px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:17px;margin-top:18px}
-.card,.panel{background:#111a2e;border:1px solid #293753;border-radius:15px;padding:18px}
-.card img{width:70px;height:70px;object-fit:cover;border-radius:15px;background:#24314c}
-.card h3{margin:12px 0 5px}
-.card p{font-size:14px;line-height:1.5;color:#aebbd5}
-.tag{color:#91baff;font-size:12px}
-.actions{margin-top:12px}
-.actions button{font-size:12px}
-.preview{width:100%;height:520px;border:1px solid #354565;border-radius:12px;background:white;margin-top:15px}
-footer{text-align:center;padding:28px;color:#8190ad}
-.small{font-size:12px;color:#91a2c1}
+#message{padding:12px;border-radius:10px;margin:12px 0;background:#1a3043;color:#9be4ff}
+iframe{width:100%;height:500px;border:1px solid #354765;border-radius:13px;background:white}
+footer{text-align:center;color:#8593aa;padding:30px;font-size:12px}
+hr{border:0;border-top:1px solid #293851;margin:20px 0}
+@media(max-width:600px){header{padding:12px 4%;flex-wrap:wrap}.brand{font-size:20px}.hero h1{font-size:28px}main{padding:18px 4%}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">ZENO STORE</div>
-  <div class="actions">
-    <button class="secondary" onclick="location.hash='#/'">STORE</button>
-    <button onclick="location.hash='#/admin'">OWNER PANEL</button>
-  </div>
+ <div class="brand">⚡ ZENO STORE</div>
+ <nav>
+  <button class="secondary" onclick="location.hash='#/'">Store</button>
+  <button class="secondary" onclick="location.hash='#/admin'">Owner Panel</button>
+  <button onclick="downloadStore()">Download ZENO STORE</button>
+ </nav>
 </header>
 
 <main>
-<section id="homePage">
-  <div class="hero">
-    <h1>Discover. Download. Enjoy.</h1>
-    <p>Explore apps, tools and games in one place.</p>
-    <p class="small">Welcome to ZENO STORE</p>
+<div id="storePage">
+ <div class="hero">
+  <h1>Discover Amazing Apps</h1>
+  <p>Explore apps, tools and games in one place.</p>
+  <button onclick="document.getElementById('search').focus()">Explore Apps</button>
+ </div>
+ <div class="search">
+  <input id="search" placeholder="Search apps..." oninput="renderApps()">
+ </div>
+ <div class="categories" id="categories"></div>
+ <div id="apps" class="grid"></div>
+ <section id="details" class="hidden panel"></section>
+</div>
+
+<div id="adminPage" class="hidden">
+ <h2>⚙️ Owner Panel</h2>
+ <div id="loginBox" class="panel">
+  <h3>Owner Login</h3>
+  <label>Email</label>
+  <input id="email" type="email" placeholder="Owner email">
+  <label>Password</label>
+  <input id="password" type="password" placeholder="Your password">
+  <button onclick="login()">Login</button>
+ </div>
+
+ <div id="dashboard" class="hidden">
+  <div class="panel">
+   <h3>Add / Edit App</h3>
+   <label>App ID</label>
+   <input id="appId" placeholder="example: zeno-notes">
+   <label>App Name</label>
+   <input id="appName" placeholder="App name">
+   <label>Category</label>
+   <input id="appCategory" placeholder="Productivity">
+   <label>Logo Image HTTPS URL (optional)</label>
+   <input id="logoUrl" placeholder="https://example.com/logo.png">
+   <label>Description</label>
+   <textarea id="description" placeholder="Describe your app..."></textarea>
+   <label>APK Download HTTPS URL (optional)</label>
+   <input id="apkUrl" placeholder="https://example.com/app.apk">
+   <label>App index.html Code (optional)</label>
+   <textarea id="htmlCode" style="min-height:230px" placeholder="Paste your complete HTML code here..."></textarea>
+   <label>Publishing Status</label>
+   <select id="status">
+    <option value="published">Published</option>
+    <option value="unpublished">Unpublished</option>
+    <option value="coming_soon">Coming Soon</option>
+   </select>
+   <div class="actions">
+    <button onclick="saveApp()">Save App</button>
+    <button class="secondary" onclick="clearForm()">Clear Form</button>
+   </div>
+   <div id="adminMessage"></div>
   </div>
-
-  <div class="tools">
-    <input id="searchInput" placeholder="Search apps...">
-    <select id="filterCategory">
-      <option value="">All Categories</option>
-      <option>AI Tools</option>
-      <option>Games</option>
-      <option>Education</option>
-      <option>Entertainment</option>
-      <option>Tools</option>
-      <option>Other</option>
-    </select>
-  </div>
-
-  <h2>Explore Apps</h2>
-  <div id="appGrid" class="grid">Loading apps...</div>
-</section>
-
-<section id="detailPage" class="hidden">
-  <button class="secondary" onclick="location.hash='#/'">← Back to Store</button>
-  <div id="detailContent" class="panel" style="margin-top:18px"></div>
-</section>
-
-<section id="adminPage" class="hidden">
-  <h2>Owner Dashboard</h2>
-
-  <div id="loginBox" class="panel">
-    <h3>Owner Login</h3>
-    <label>Email</label>
-    <input id="email" type="email" placeholder="Your Firebase email">
-    <label>Password</label>
-    <input id="password" type="password" placeholder="Your password">
-    <button onclick="login()">Login</button>
-    <p id="loginMessage" class="muted"></p>
-  </div>
-
-  <div id="ownerBox" class="hidden">
-    <div class="panel">
-      <h3>Store Overview</h3>
-      <p>Total apps: <b id="totalApps">0</b></p>
-      <button class="secondary" onclick="logout()">Logout</button>
-    </div>
-
-    <div class="panel" style="margin-top:20px">
-      <h3 id="formTitle">Add New App</h3>
-
-      <label>App ID</label>
-      <input id="appId" placeholder="example: zeno-ai">
-
-      <label>App Name</label>
-      <input id="appName" placeholder="Enter app name">
-
-      <label>Category</label>
-      <select id="appCategory">
-        <option>AI Tools</option>
-        <option>Games</option>
-        <option>Education</option>
-        <option>Entertainment</option>
-        <option>Tools</option>
-        <option>Other</option>
-      </select>
-
-      <label>Logo Image HTTPS URL</label>
-      <input id="appLogo" placeholder="https://example.com/logo.png">
-
-      <label>App Description</label>
-      <textarea id="appDescription" rows="4" placeholder="Write app description"></textarea>
-
-      <label>APK Download HTTPS URL</label>
-      <input id="apkUrl" placeholder="https://example.com/app.apk">
-
-      <label>App index.html Code</label>
-      <textarea id="htmlCode" rows="14" placeholder="Paste your complete HTML code here"></textarea>
-      <p class="small">HTML code limit: 400 KB. Preview runs in an isolated frame.</p>
-
-      <div class="actions">
-        <button onclick="previewForm()">Preview HTML</button>
-        <button class="secondary" onclick="hideFormPreview()">Hide Preview</button>
-      </div>
-      <iframe id="formPreview" class="preview hidden" sandbox="allow-scripts" title="App preview"></iframe>
-
-      <label>Publishing Status</label>
-      <select id="appStatus">
-        <option value="draft">Save as Draft</option>
-        <option value="published">Publish App</option>
-        <option value="coming_soon">Coming Soon</option>
-        <option value="unpublished">Unpublish</option>
-      </select>
-
-      <div class="actions">
-        <button onclick="saveApp()">Save App</button>
-        <button class="secondary" onclick="clearForm()">Clear Form</button>
-      </div>
-      <p id="saveMessage" class="muted"></p>
-    </div>
-
-    <h3>Manage Apps</h3>
-    <div id="manageGrid" class="grid"></div>
-  </div>
-</section>
+  <section>
+   <h3>Manage Apps</h3>
+   <div id="manageApps" class="grid"></div>
+  </section>
+  <button class="danger" onclick="logout()">Logout</button>
+ </div>
+</div>
 </main>
 
-<footer>© 2026 ZENO STORE · All Rights Reserved</footer>
+<footer>© 2026 ZENO STORE · Apps Marketplace</footer>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import {
- getFirestore,collection,getDocs,doc,setDoc,deleteDoc,increment,updateDoc
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-import {
- getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}
+ from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot,serverTimestamp}
+ from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyD9FLE4maVnyVqHhhR0DOZHN6UWkmIxPjQ",
@@ -178,260 +139,195 @@ const firebaseConfig={
 };
 
 const OWNER_UID="5X4ZlnFJm1hN6Ry1IJEl7skx0j52";
-const firebaseApp=initializeApp(firebaseConfig);
-const db=getFirestore(firebaseApp);
-const auth=getAuth(firebaseApp);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+let allApps=[];
+let selectedCategory="All";
+let currentUser=null;
 
 const $=id=>document.getElementById(id);
-let apps=[];
-let isOwner=false;
-
-function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
+const safeURL=value=>{
+ if(!value)return true;
+ try{return new URL(value).protocol==="https:"}
+ catch{return false}
+};
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+}[c]));
 
-function validUrl(v){
- try{return new URL(v).protocol==="https:"}catch{return false}
-}
-
-async function loadApps(){
- try{
-  const snap=await getDocs(collection(db,"apps"));
-  apps=snap.docs.map(d=>({id:d.id,...d.data()}));
-  renderApps();
-  renderManage();
- }catch(e){
-  $("appGrid").textContent="Could not load apps. Check Firebase connection and Rules.";
-  console.error(e);
- }
-}
+onSnapshot(collection(db,"apps"),snapshot=>{
+ allApps=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+ renderApps();
+ renderManage();
+},error=>console.error(error));
 
 function renderApps(){
- const q=$("searchInput").value.toLowerCase();
- const cat=$("filterCategory").value;
- const list=apps.filter(a=>
-  a.status==="published" &&
-  (!cat||a.category===cat) &&
-  (`${a.name||""} ${a.category||""} ${a.description||""}`.toLowerCase().includes(q))
+ const q=$("search").value.toLowerCase();
+ const published=allApps.filter(a=>a.status==="published");
+ const cats=["All",...new Set(published.map(a=>a.category).filter(Boolean))];
+ $("categories").innerHTML=cats.map(c=>
+ `<button class="${selectedCategory===c?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`
+ ).join("");
+ $("categories").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+ selectedCategory=b.dataset.cat;renderApps();
+ });
+ const results=published.filter(a=>
+ (selectedCategory==="All"||a.category===selectedCategory)&&
+ [a.name,a.category,a.description].join(" ").toLowerCase().includes(q)
  );
-
- $("appGrid").innerHTML=list.length?list.map(a=>`
-  <div class="card">
-   <img src="${safe(a.logo||"")}" alt="App logo" onerror="this.style.display='none'">
-   <h3>${safe(a.name)}</h3>
-   <div class="tag">${safe(a.category)}</div>
-   <p>${safe(a.description)}</p>
-   <p>Downloads: ${Number(a.downloads||0)}</p>
-   <button onclick="openDetails('${safe(a.id)}')">View App</button>
-  </div>
- `).join(""):"<p class='muted'>No apps found. Try another search.</p>";
-}
-
-window.openDetails=function(id){
- const a=apps.find(x=>x.id===id);
- if(!a)return;
-
- $("homePage").classList.add("hidden");
- $("adminPage").classList.add("hidden");
- $("detailPage").classList.remove("hidden");
-
- $("detailContent").innerHTML=`
-  <img src="${safe(a.logo||"")}" alt="" style="width:80px;height:80px;object-fit:cover;border-radius:15px" onerror="this.style.display='none'">
-  <h2>${safe(a.name)}</h2>
-  <div class="tag">${safe(a.category)}</div>
-  <p>${safe(a.description)}</p>
-  <p>Downloads: ${Number(a.downloads||0)}</p>
+ $("apps").innerHTML=results.length?results.map(a=>`
+ <article class="card">
+  <img src="${safeURL(a.logoUrl)?esc(a.logoUrl):'https://placehold.co/100x100/15223a/60ddff?text=Z'}" alt="">
+  <h3>${esc(a.name)}</h3>
+  <span class="tag">${esc(a.category||"Apps")}</span>
+  <p class="muted">${esc(a.description||"Explore this app.")}</p>
   <div class="actions">
-   ${a.apkUrl?`<button onclick="downloadApp('${safe(a.id)}')">Download APK</button>`:""}
+   <button class="secondary" data-preview="${esc(a.id)}">Details</button>
+   <button data-download="${esc(a.id)}">Download</button>
   </div>
-  ${a.htmlCode?`<h3>App Preview</h3><iframe id="detailPreview" class="preview" sandbox="allow-scripts" title="App preview"></iframe>`:"<p class='muted'>App preview is not available.</p>"}
- `;
- if(a.htmlCode){
-  $("detailPreview").srcdoc=a.htmlCode;
- }
- location.hash="#/app/"+encodeURIComponent(id);
-};
-
-window.downloadApp=async function(id){
- const a=apps.find(x=>x.id===id);
- if(!a||!a.apkUrl||!validUrl(a.apkUrl)){
-  alert("Valid APK download link is not available.");
-  return;
- }
- window.open(a.apkUrl,"_blank","noopener");
- try{
-  await updateDoc(doc(db,"apps",id),{downloads:increment(1)});
-  await loadApps();
- }catch(e){console.error(e)}
-};
-
-window.previewForm=function(){
- const code=$("htmlCode").value;
- if(!code.trim())return alert("Paste HTML code first.");
- $("formPreview").classList.remove("hidden");
- $("formPreview").srcdoc=code;
-};
-
-window.hideFormPreview=function(){
- $("formPreview").classList.add("hidden");
- $("formPreview").srcdoc="";
-};
-
-window.login=async function(){
- $("loginMessage").textContent="Logging in...";
- try{
-  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
- }catch(e){
-  $("loginMessage").textContent="Login failed. Check email and password.";
- }
-};
-
-window.logout=async function(){
- await signOut(auth);
- location.hash="#/";
-};
-
-onAuthStateChanged(auth,user=>{
- isOwner=!!user&&user.uid===OWNER_UID;
- $("loginBox").classList.toggle("hidden",isOwner);
- $("ownerBox").classList.toggle("hidden",!isOwner);
- if(user&&!isOwner){
-  $("loginMessage").textContent="This account is not the store owner.";
- }
- if(isOwner)renderManage();
-});
-
-window.saveApp=async function(){
- if(!isOwner)return alert("Owner login required.");
-
- const id=$("appId").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-");
- const name=$("appName").value.trim();
- const logo=$("appLogo").value.trim();
- const apkUrl=$("apkUrl").value.trim();
- const htmlCode=$("htmlCode").value;
- const old=apps.find(a=>a.id===id);
-
- if(!id||!name)return alert("App ID and App Name are required.");
- if(logo&&!validUrl(logo))return alert("Logo must be a valid HTTPS URL.");
- if(apkUrl&&!validUrl(apkUrl))return alert("APK link must be a valid HTTPS URL.");
- if(new Blob([htmlCode]).size>400*1024)return alert("HTML code is too large. Maximum 400 KB.");
-
- const data={
-  name,
-  category:$("appCategory").value,
-  logo,
-  description:$("appDescription").value.trim(),
-  apkUrl,
-  htmlCode,
-  status:$("appStatus").value,
-  downloads:old?Number(old.downloads||0):0
- };
-
- $("saveMessage").textContent="Saving...";
- try{
-  await setDoc(doc(db,"apps",id),data);
-  $("saveMessage").textContent="App saved successfully!";
-  clearForm();
-  await loadApps();
- }catch(e){
-  $("saveMessage").textContent="Save failed. Check Firebase Rules, login and document size.";
-  console.error(e);
- }
-};
-
-window.editApp=function(id){
- const a=apps.find(x=>x.id===id);
+ </article>`).join(""):"<p class='muted'>No apps found. Check back soon!</p>";
+ $("apps").querySelectorAll("[data-preview]").forEach(b=>b.onclick=()=>showDetails(b.dataset.preview));
+ $("apps").querySelectorAll("[data-download]").forEach(b=>b.onclick=()=>downloadApp(b.dataset.download));
+}
+function showDetails(id){
+ const a=allApps.find(x=>x.id===id);
  if(!a)return;
-
+ const box=$("details");
+ box.classList.remove("hidden");
+ box.innerHTML=`
+ <button class="secondary" id="closeDetails">← Back to Store</button>
+ <h2>${esc(a.name)}</h2>
+ <span class="tag">${esc(a.category||"Apps")}</span>
+ <p>${esc(a.description||"")}</p>
+ <div class="actions">
+ <button id="detailDownload">Download</button>
+ ${a.htmlCode?'<button class="secondary" id="previewApp">Live Preview</button>':''}
+ </div>
+ <div id="previewArea"></div>`;
+ $("closeDetails").onclick=()=>box.classList.add("hidden");
+ $("detailDownload").onclick=()=>downloadApp(id);
+ if(a.htmlCode)$("previewApp").onclick=()=>{
+ $("previewArea").innerHTML="";
+ const frame=document.createElement("iframe");
+ frame.setAttribute("sandbox","allow-scripts");
+ frame.srcdoc=a.htmlCode;
+ $("previewArea").append(frame);
+ };
+ box.scrollIntoView({behavior:"smooth"});
+}
+function downloadApp(id){
+ const a=allApps.find(x=>x.id===id);
+ if(!a)return;
+ if(a.apkUrl&&safeURL(a.apkUrl)){
+ const link=document.createElement("a");
+ link.href=a.apkUrl;link.target="_blank";link.rel="noopener";
+ link.click();
+ }else if(a.htmlCode){
+ const blob=new Blob([a.htmlCode],{type:"text/html"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;link.download=(a.id||"app")+".html";link.click();
+ URL.revokeObjectURL(url);
+ }else alert("No download file is available yet.");
+}
+function renderManage(){
+ if(!currentUser||currentUser.uid!==OWNER_UID)return;
+ $("manageApps").innerHTML=allApps.map(a=>`
+ <div class="card">
+ <h3>${esc(a.name)}</h3>
+ <p class="muted">${esc(a.id)} · ${esc(a.status)}</p>
+ <div class="actions">
+ <button class="secondary" data-edit="${esc(a.id)}">Edit</button>
+ <button class="danger" data-delete="${esc(a.id)}">Delete</button>
+ </div>
+ </div>`).join("")||"<p>No apps added yet.</p>";
+ $("manageApps").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editApp(b.dataset.edit));
+ $("manageApps").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>removeApp(b.dataset.delete));
+}
+function editApp(id){
+ const a=allApps.find(x=>x.id===id);if(!a)return;
  $("appId").value=a.id;
  $("appName").value=a.name||"";
- $("appCategory").value=a.category||"Other";
- $("appLogo").value=a.logo||"";
- $("appDescription").value=a.description||"";
+ $("appCategory").value=a.category||"";
+ $("logoUrl").value=a.logoUrl||"";
+ $("description").value=a.description||"";
  $("apkUrl").value=a.apkUrl||"";
  $("htmlCode").value=a.htmlCode||"";
- $("appStatus").value=a.status||"published";
- $("formTitle").textContent="Edit App";
- hideFormPreview();
+ $("status").value=a.status||"published";
  window.scrollTo({top:0,behavior:"smooth"});
-};
-
-window.removeApp=async function(id){
- if(!isOwner||!confirm("Delete this app permanently?"))return;
+}
+async function removeApp(id){
+ if(!confirm("Delete this app permanently?"))return;
+ try{await deleteDoc(doc(db,"apps",id));alert("App deleted.");}
+ catch(e){alert(e.message);}
+}
+function clearForm(){
+ ["appId","appName","appCategory","logoUrl","description","apkUrl","htmlCode"].forEach(id=>$(id).value="");
+ $("status").value="published";
+}
+async function saveApp(){
+ if(!currentUser||currentUser.uid!==OWNER_UID)return alert("Owner login required.");
+ const id=$("appId").value.trim();
+ const name=$("appName").value.trim();
+ const category=$("appCategory").value.trim();
+ const logoUrl=$("logoUrl").value.trim();
+ const description=$("description").value.trim();
+ const apkUrl=$("apkUrl").value.trim();
+ const htmlCode=$("htmlCode").value;
+ const status=$("status").value;
+ if(!/^[a-zA-Z0-9_-]{2,60}$/.test(id))return alert("Enter a valid App ID.");
+ if(!name||!category||!description)return alert("Fill App Name, Category and Description.");
+ if(!safeURL(logoUrl))return alert("Logo URL must be HTTPS.");
+ if(!safeURL(apkUrl))return alert("APK link must be a valid HTTPS URL.");
+ if(!apkUrl&&!htmlCode.trim())return alert("Add an APK link or HTML code.");
  try{
-  await deleteDoc(doc(db,"apps",id));
-  await loadApps();
- }catch(e){
-  alert("Delete failed. Check Firestore Rules.");
- }
-};
-
-window.clearForm=function(){
- ["appId","appName","appLogo","appDescription","apkUrl","htmlCode"].forEach(id=>$(id).value="");
- $("appCategory").value="Other";
- $("appStatus").value="draft";
- $("formTitle").textContent="Add New App";
- hideFormPreview();
-};
-
-function renderManage(){
- if(!isOwner)return;
- $("totalApps").textContent=apps.length;
- $("manageGrid").innerHTML=apps.map(a=>`
-  <div class="card">
-   <h3>${safe(a.name)}</h3>
-   <p>${safe(a.category)} · ${safe(a.status)}</p>
-   <p>Downloads: ${Number(a.downloads||0)}</p>
-   <div class="actions">
-    <button onclick="editApp('${safe(a.id)}')">Edit</button>
-    <button class="danger" onclick="removeApp('${safe(a.id)}')">Delete</button>
-   </div>
-  </div>
- `).join("")||"<p>No apps added yet.</p>";
+ await setDoc(doc(db,"apps",id),{
+  name,category,logoUrl,description,apkUrl,htmlCode,status,
+  updatedAt:serverTimestamp()
+ },{merge:true});
+ $("adminMessage").textContent="App saved successfully!";
+ clearForm();
+ }catch(e){$("adminMessage").textContent="Error: "+e.message;}
 }
+async function login(){
+ try{
+ await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+ }catch(e){alert("Login failed: "+e.message);}
+}
+async function logout(){await signOut(auth);}
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ const owner=!!user&&user.uid===OWNER_UID;
+ $("loginBox").classList.toggle("hidden",owner);
+ $("dashboard").classList.toggle("hidden",!owner);
+ renderManage();
+});
+window.saveApp=saveApp;
+window.clearForm=clearForm;
+window.login=login;
+window.logout=logout;
+window.editApp=editApp;
+window.removeApp=removeApp;
+</script>
 
+<script>
+function downloadStore(){
+ const source="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+ const blob=new Blob([source],{type:"text/html"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="ZENO-STORE.html";a.click();
+ URL.revokeObjectURL(url);
+}
 function route(){
- const hash=location.hash||"#/";
- const isAdmin=hash==="#/admin";
- const isDetail=hash.startsWith("#/app/");
-
- $("homePage").classList.toggle("hidden",isAdmin||isDetail);
- $("adminPage").classList.toggle("hidden",!isAdmin);
- $("detailPage").classList.toggle("hidden",!isDetail);
-
- if(isAdmin)renderManage();
- if(isDetail){
-  const id=decodeURIComponent(hash.substring(5));
-  const a=apps.find(x=>x.id===id);
-  if(a){
-   openDetailsWithoutHash(a);
-  }else{
-   $("detailContent").textContent="App not found.";
-  }
- }
+ const admin=location.hash==="#/admin";
+ document.getElementById("storePage").classList.toggle("hidden",admin);
+ document.getElementById("adminPage").classList.toggle("hidden",!admin);
 }
-
-function openDetailsWithoutHash(a){
- $("detailContent").innerHTML=`
-  <img src="${safe(a.logo||"")}" alt="" style="width:80px;height:80px;object-fit:cover;border-radius:15px" onerror="this.style.display='none'">
-  <h2>${safe(a.name)}</h2>
-  <div class="tag">${safe(a.category)}</div>
-  <p>${safe(a.description)}</p>
-  <p>Downloads: ${Number(a.downloads||0)}</p>
-  ${a.apkUrl?`<button onclick="downloadApp('${safe(a.id)}')">Download APK</button>`:""}
-  ${a.htmlCode?`<h3>App Preview</h3><iframe id="detailPreview" class="preview" sandbox="allow-scripts" title="App preview"></iframe>`:"<p class='muted'>App preview is not available.</p>"}
- `;
- if(a.htmlCode)$("detailPreview").srcdoc=a.htmlCode;
-}
-
-$("searchInput").addEventListener("input",renderApps);
-$("filterCategory").addEventListener("change",renderApps);
 window.addEventListener("hashchange",route);
-
 route();
-loadApps();
 </script>
 </body>
-</html>
+  </html>
+  
