@@ -1,212 +1,297 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080B16">
 <title>ZENO STORE</title>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080B16;color:white;font-family:Arial,sans-serif}
-header{padding:20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202943}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:#568BFF}
-.tag{color:#8795B5;font-size:10px;margin-top:4px}
-main{padding:20px;max-width:850px;margin:auto}
-.hero{background:linear-gradient(130deg,#142B58,#261447);padding:25px;border-radius:20px;margin:12px 0 25px}
-.hero h1{font-size:27px;margin:0 0 10px}
-.hero p{color:#C2CBE1;font-size:14px}
-.search{width:100%;padding:16px;border-radius:13px;border:1px solid #334568;background:#131D32;color:white;font-size:15px;outline:none}
-h2{font-size:19px;margin-top:27px}
-.categories{display:flex;gap:9px;flex-wrap:wrap}
-.cat{background:#18233A;color:#C5D4F5;padding:10px 15px;border-radius:20px;font-size:12px;border:1px solid #293957;cursor:pointer}
-.cat.active{background:#2868E8;color:white}
-.apps{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.app{background:#111B2D;border:1px solid #263650;border-radius:17px;padding:15px}
-.appicon{width:53px;height:53px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#2467D9,#7935C9);font-size:25px;font-weight:bold}
-.app h3{font-size:16px;margin:12px 0 5px}
-.app p{font-size:12px;color:#9CAAC4;min-height:28px}
-.status{font-size:11px;color:#9CAAC4;margin:8px 0}
-.download{display:block;text-align:center;width:100%;padding:11px;border:0;border-radius:10px;background:#2868E8;color:white;font-weight:bold;text-decoration:none}
-.download.disabled{background:#303B52}
-.message{color:#9CAAC4;font-size:13px;padding:15px 0}
-footer{text-align:center;padding:30px;color:#687994;font-size:12px}
-@media(max-width:380px){.apps{grid-template-columns:1fr}}
+body{margin:0;background:#080b16;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;background:#10162a;border-bottom:1px solid #252d49}
+.logo{font-size:25px;font-weight:900;color:#62a5ff}
+button{background:linear-gradient(90deg,#386cff,#873dff);border:0;color:white;padding:11px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 13px;background:#111a30;color:white;border:1px solid #34405e;border-radius:9px}
+main{padding:28px 6%;max-width:1200px;margin:auto}
+.hero{padding:35px 25px;border-radius:18px;background:linear-gradient(120deg,#142b59,#35145c);margin-bottom:25px}
+.hero h1{font-size:35px;margin:0 0 10px}
+.muted{color:#aab5d0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.tools input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:17px}
+.card{background:#11182b;border:1px solid #283452;border-radius:15px;padding:17px}
+.card img{width:65px;height:65px;object-fit:cover;border-radius:15px;background:#202b45}
+.card h3{margin:12px 0 5px}
+.card p{color:#aab5d0;font-size:14px;line-height:1.5}
+.tag{font-size:12px;color:#8fbaff}
+.panel{background:#11182b;padding:20px;border-radius:15px;margin:20px 0}
+.hidden{display:none!important}
+footer{text-align:center;padding:30px;color:#8290ae}
+a{color:#9cc2ff}
+.app-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.danger{background:#b83248}
+.secondary{background:#263553}
 </style>
 </head>
-
 <body>
+
 <header>
- <div>
-  <div class="logo">ZENO <span>STORE</span></div>
-  <div class="tag">YOUR APP UNIVERSE</div>
- </div>
- <div>◈</div>
+  <div class="logo">ZENO STORE</div>
+  <button onclick="location.hash='#/admin'">OWNER PANEL</button>
 </header>
 
 <main>
- <div class="hero">
-  <h1>Discover Your Next App.</h1>
-  <p>Explore apps. Discover new experiences.</p>
- </div>
+<section id="home">
+  <div class="hero">
+    <h1>Discover. Download. Enjoy.</h1>
+    <p>Explore apps and tools on ZENO STORE.</p>
+  </div>
 
- <input class="search" id="search" placeholder="🔍 Search apps...">
+  <div class="tools">
+    <input id="search" placeholder="Search apps..." oninput="renderApps()">
+    <select id="category" onchange="renderApps()">
+      <option value="">All Categories</option>
+      <option>AI Tools</option>
+      <option>Games</option>
+      <option>Education</option>
+      <option>Entertainment</option>
+      <option>Tools</option>
+      <option>Other</option>
+    </select>
+  </div>
 
- <h2>Explore Categories</h2>
- <div class="categories" id="categories">
-  <button class="cat active" data-category="all">All Apps</button>
-  <button class="cat" data-category="tools">Tools</button>
-  <button class="cat" data-category="ai">AI</button>
-  <button class="cat" data-category="games">Games</button>
-  <button class="cat" data-category="entertainment">Entertainment</button>
- </div>
+  <h2>Explore Apps</h2>
+  <div class="grid" id="appGrid">Loading apps...</div>
+</section>
 
- <h2>Featured Apps</h2>
- <div class="apps" id="apps">
-  <div class="message">Connecting to ZENO STORE...</div>
- </div>
+<section id="admin" class="hidden">
+  <h2>Owner Panel</h2>
+  <div id="loginBox" class="panel">
+    <h3>Owner Login</h3>
+    <input id="email" type="email" placeholder="Owner email">
+    <input id="password" type="password" placeholder="Your password">
+    <button onclick="login()">Login</button>
+    <p id="loginMessage" class="muted"></p>
+  </div>
+
+  <div id="adminBox" class="hidden">
+    <div class="panel">
+      <h3>Store Dashboard</h3>
+      <p>Total apps: <b id="totalApps">0</b></p>
+      <button class="secondary" onclick="logout()">Logout</button>
+      <button class="secondary" onclick="location.hash='#/'">View Store</button>
+    </div>
+
+    <div class="panel">
+      <h3 id="formTitle">Add New App</h3>
+      <input id="appId" placeholder="App ID (example: zeno-ai)">
+      <input id="appName" placeholder="App Name">
+      <input id="appCategory" placeholder="Category">
+      <input id="appLogo" placeholder="Logo image HTTPS URL">
+      <textarea id="appDescription" placeholder="App description"></textarea>
+      <input id="apkUrl" placeholder="APK download HTTPS URL">
+      <select id="appStatus">
+        <option value="published">Published</option>
+        <option value="coming_soon">Coming Soon</option>
+        <option value="unpublished">Unpublished</option>
+      </select>
+      <button onclick="saveApp()">Save App</button>
+      <button class="secondary" onclick="clearForm()">Clear</button>
+      <p id="saveMessage" class="muted"></p>
+    </div>
+
+    <h3>Manage Apps</h3>
+    <div class="grid" id="manageGrid"></div>
+  </div>
+</section>
 </main>
 
-<footer>
- ZENO STORE © 2026<br>
- Discover. Explore. Download.
-</footer>
+<footer>© 2026 ZENO STORE · All Rights Reserved</footer>
 
 <script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
- getFirestore,
- collection,
- getDocs
-} from
-"https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+  getFirestore, collection, getDocs, doc, setDoc, deleteDoc, increment, updateDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import {
+  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyD9FLE4maVnyVqHhhR0DOZHN6UWkmIxPjQ",
- authDomain: "zeno-store-3f291.firebaseapp.com",
- projectId: "zeno-store-3f291",
- storageBucket: "zeno-store-3f291.firebasestorage.app",
- messagingSenderId: "101815865292",
- appId: "1:101815865292:web:387ef31112a39386dd5769",
- measurementId: "G-T71DEWBG0R"
+  apiKey: "AIzaSyD9FLE4maVnyVqHhhR0DOZHN6UWkmIxPjQ",
+  authDomain: "zeno-store-3f291.firebaseapp.com",
+  projectId: "zeno-store-3f291",
+  storageBucket: "zeno-store-3f291.firebasestorage.app",
+  messagingSenderId: "101815865292",
+  appId: "1:101815865292:web:387ef31112a39386dd5769",
+  measurementId: "G-T71DEWBG0R"
 };
 
-const firebaseApp = initializeApp(firebaseConfig);
-const db = getFirestore(firebaseApp);
+const OWNER_UID = "5X4ZlnFJm1hN6Ry1IJEl7skx0j52";
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
 
-let allApps = [];
-let selectedCategory = "all";
+let apps = [];
+let isOwner = false;
 
-const appsBox = document.getElementById("apps");
-const searchBox = document.getElementById("search");
+const $ = id => document.getElementById(id);
+const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 
-function makeCard(data, id) {
- const card = document.createElement("div");
- card.className = "app";
-
- const icon = document.createElement("div");
- icon.className = "appicon";
- icon.textContent = (data.name || id).charAt(0).toUpperCase();
-
- const title = document.createElement("h3");
- title.textContent = data.name || id;
-
- const description = document.createElement("p");
- description.textContent = data.description || "Discover this app.";
-
- const status = document.createElement("div");
- status.className = "status";
- status.textContent = "Status: " + (data.status || "Coming Soon");
-
- card.append(icon, title, description, status);
-
- if (data.status === "published" && data.apkUrl) {
-  const link = document.createElement("a");
-  link.className = "download";
-  link.textContent = "Download";
-  link.href = data.apkUrl;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  card.appendChild(link);
- } else {
-  const button = document.createElement("button");
-  button.className = "download disabled";
-  button.textContent = "Coming Soon";
-  button.disabled = true;
-  card.appendChild(button);
- }
-
- return card;
+async function loadApps(){
+  try {
+    const snap = await getDocs(collection(db,"apps"));
+    apps = snap.docs.map(d => ({id:d.id,...d.data()}));
+    renderApps();
+    renderManage();
+  } catch(e) {
+    $("appGrid").textContent = "Could not load apps. Please check Firebase settings.";
+    console.error(e);
+  }
 }
 
-function renderApps() {
- appsBox.replaceChildren();
+window.renderApps = function(){
+  const search = $("search").value.toLowerCase();
+  const category = $("category").value;
+  const list = apps.filter(a =>
+    a.status === "published" &&
+    (!category || a.category === category) &&
+    (`${a.name} ${a.category} ${a.description}`.toLowerCase().includes(search))
+  );
 
- const query = searchBox.value.trim().toLowerCase();
+  $("appGrid").innerHTML = list.length ? list.map(a => `
+    <div class="card">
+      <img src="${safe(a.logo || "")}" alt="" onerror="this.style.display='none'">
+      <h3>${safe(a.name)}</h3>
+      <div class="tag">${safe(a.category)}</div>
+      <p>${safe(a.description)}</p>
+      <p>Downloads: ${Number(a.downloads || 0)}</p>
+      ${a.apkUrl ? `<button onclick="downloadApp('${safe(a.id)}')">Download APK</button>` : `<span class="tag">Coming Soon</span>`}
+    </div>
+  `).join("") : "<p class='muted'>No apps found.</p>";
+};
 
- const filtered = allApps.filter(item => {
-  const name = (item.data.name || item.id).toLowerCase();
-  const category = (item.data.category || "").toLowerCase();
+window.downloadApp = async function(id){
+  const item = apps.find(a => a.id === id);
+  if (!item || !item.apkUrl || !item.apkUrl.startsWith("https://")) {
+    alert("Download link is not available.");
+    return;
+  }
+  window.open(item.apkUrl,"_blank","noopener");
+  try {
+    await updateDoc(doc(db,"apps",id),{downloads:increment(1)});
+    await loadApps();
+  } catch(e) {
+    console.error(e);
+  }
+};
 
-  const matchesSearch =
-   name.includes(query) || category.includes(query);
+window.login = async function(){
+  $("loginMessage").textContent = "Logging in...";
+  try {
+    await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
+  } catch(e) {
+    $("loginMessage").textContent = "Login failed. Check your email and password.";
+  }
+};
 
-  const matchesCategory =
-   selectedCategory === "all" ||
-   category.includes(selectedCategory);
+window.logout = async function(){
+  await signOut(auth);
+  location.hash = "#/";
+};
 
-  return matchesSearch && matchesCategory;
- });
-
- if (!filtered.length) {
-  const message = document.createElement("div");
-  message.className = "message";
-  message.textContent = "No apps found.";
-  appsBox.appendChild(message);
-  return;
- }
-
- filtered.forEach(item => {
-  appsBox.appendChild(makeCard(item.data, item.id));
- });
-}
-
-searchBox.addEventListener("input", renderApps);
-
-document.getElementById("categories").addEventListener("click", event => {
- const button = event.target.closest("button[data-category]");
- if (!button) return;
-
- selectedCategory = button.dataset.category;
-
- document.querySelectorAll(".cat").forEach(cat => {
-  cat.classList.toggle("active", cat === button);
- });
-
- renderApps();
+onAuthStateChanged(auth,user => {
+  isOwner = !!user && user.uid === OWNER_UID;
+  $("loginBox").classList.toggle("hidden",isOwner);
+  $("adminBox").classList.toggle("hidden",!isOwner);
+  if (user && !isOwner) $("loginMessage").textContent = "This account is not the store owner.";
+  if (isOwner) renderManage();
 });
 
-async function loadApps() {
- try {
-  const snapshot = await getDocs(collection(db, "apps"));
+window.saveApp = async function(){
+  if (!isOwner) return alert("Owner login required.");
+  const id = $("appId").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-");
+  const name = $("appName").value.trim();
+  const apkUrl = $("apkUrl").value.trim();
+  if (!id || !name) return alert("App ID and name are required.");
+  if (apkUrl && !apkUrl.startsWith("https://")) return alert("Use a valid HTTPS APK link.");
 
-  allApps = snapshot.docs.map(doc => ({
-   id: doc.id,
-   data: doc.data()
-  }));
+  const old = apps.find(a => a.id === id);
+  const data = {
+    name,
+    category: $("appCategory").value.trim() || "Other",
+    logo: $("appLogo").value.trim(),
+    description: $("appDescription").value.trim(),
+    apkUrl,
+    status: $("appStatus").value,
+    downloads: old ? Number(old.downloads || 0) : 0
+  };
 
-  renderApps();
- } catch (error) {
-  console.error(error);
-  appsBox.textContent =
-   "Apps could not load. Please check Firebase Firestore rules.";
- }
+  try {
+    await setDoc(doc(db,"apps",id),data);
+    $("saveMessage").textContent = "App saved successfully!";
+    clearForm();
+    await loadApps();
+  } catch(e) {
+    $("saveMessage").textContent = "Save failed. Check Firestore Rules and owner login.";
+    console.error(e);
+  }
+};
+
+window.editApp = function(id){
+  const a = apps.find(x => x.id === id);
+  if (!a) return;
+  $("appId").value = a.id;
+  $("appName").value = a.name || "";
+  $("appCategory").value = a.category || "";
+  $("appLogo").value = a.logo || "";
+  $("appDescription").value = a.description || "";
+  $("apkUrl").value = a.apkUrl || "";
+  $("appStatus").value = a.status || "published";
+  $("formTitle").textContent = "Edit App";
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.removeApp = async function(id){
+  if (!isOwner || !confirm("Delete this app?")) return;
+  try {
+    await deleteDoc(doc(db,"apps",id));
+    await loadApps();
+  } catch(e) {
+    alert("Delete failed. Check your Firebase Rules.");
+  }
+};
+
+window.clearForm = function(){
+  ["appId","appName","appCategory","appLogo","appDescription","apkUrl"].forEach(id => $(id).value = "");
+  $("appStatus").value = "published";
+  $("formTitle").textContent = "Add New App";
+};
+
+function renderManage(){
+  if (!isOwner) return;
+  $("totalApps").textContent = apps.length;
+  $("manageGrid").innerHTML = apps.map(a => `
+    <div class="card">
+      <h3>${safe(a.name)}</h3>
+      <p>${safe(a.category)} · ${safe(a.status)}</p>
+      <div class="app-actions">
+        <button onclick="editApp('${safe(a.id)}')">Edit</button>
+        <button class="danger" onclick="removeApp('${safe(a.id)}')">Delete</button>
+      </div>
+    </div>
+  `).join("") || "<p>No apps added yet.</p>";
 }
 
+function route(){
+  const admin = location.hash === "#/admin";
+  $("home").classList.toggle("hidden",admin);
+  $("admin").classList.toggle("hidden",!admin);
+  if (admin) renderManage();
+}
+window.addEventListener("hashchange",route);
+route();
 loadApps();
 </script>
 </body>
